@@ -1,0 +1,15 @@
+target/
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.env
+application-local.properties
+uploads/
+*.log
+.DS_Store
+
+uploads-local-demo/
+
+uploads-v4-demo/
