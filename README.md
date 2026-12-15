@@ -1,62 +1,116 @@
-# Water Quality Monitoring System — Version 4.0
+# Water Quality Monitoring System
 
-Interview-oriented, local Java web application for reporting water supply problems and tracking administrative resolution. The project demonstrates Spring MVC, JSP/JSTL, Spring Data JPA, Hibernate, MySQL, session authentication, validation and layered application design. Version 3 is the only baseline used for this edition.
+A Spring Boot web application for reporting water supply issues and tracking how administrators resolve them. Citizens can submit a complaint with location details and an optional photo. Administrators can review complaints, update their status, and add remarks.
 
-## Start here
+**Portfolio project · Version 4.0**
 
-1. Stop any older WQMS process. Extract this project and import the folder containing `pom.xml` into Spring Tool Suite as an Existing Maven Project.
-2. In MySQL Workbench, connect as root (or a user authorized to create the demo schema) and execute **all of `database/schema.sql`**. It creates `wqms_v4_demo`, three tables and two fictional accounts with hashed passwords. Optionally run `database/sample-data.sql`.
-3. In STS, create a fresh Spring Boot run configuration for `com.wqms.WaterQualityMonitoringApplication`. On Environment, set `DB_USERNAME=root` and `DB_PASSWORD` to your actual MySQL password. Remove stale V3 `DB_URL`, `PORT` or `UPLOAD_DIR` overrides. See SETUP_GUIDE.md for full details.
-4. Maven > Update Project. Run the application as Spring Boot App. Wait for the console to show the application started and Tomcat listening on port 8080. Open **http://127.0.0.1:8080/**.
-5. Select the appropriate login page and use the fictional credentials below. If a demo account's password was changed, explicitly run `database/reset-demo-accounts.sql`.
+**Rohit Gawande** · Java Backend Development · Nagpur, India  
+[LinkedIn](https://www.linkedin.com/in/rohit-gawande-b079192a9/) · [GitHub](https://github.com/RohitGawande)
+<!-- Once your portfolio is live, add · [Portfolio](YOUR_LIVE_PORTFOLIO_URL) to the line above. -->
 
-| Role | Email | Website password |
-|---|---|---|
-| Citizen | user@wqms.example | Citizen@123 |
-| Administrator | admin@wqms.example | Admin@123 |
+## About me
 
-These passwords are not your MySQL password. Both seed hashes were independently checked against the actual Java password-matching implementation. Full HTTP and MySQL execution remain unverified in the build environment; see TEST_REPORT.md.
+I'm a Computer Science and Engineering graduate with experience as an Application Support Consultant at IRIS Business Services. I supported an enterprise XBRL application, monitored workflows, and used SQL to validate and extract data for support requests.
 
-## Features retained
+I'm pursuing **Junior Java Developer** and **Associate Software Engineer** roles, with a focus on Java backend development. I built this project to work through a complete application flow, from validating a browser form to storing a complaint in MySQL and showing its updated status to the citizen.
 
-- Citizen registration, login/logout, dashboard, complaint submission with optional JPEG/PNG image, own complaint list/details, profile editing and password changes.
-- Administrator login/logout, aggregate dashboard, complaint list/details, status and remarks updates, citizen directory.
-- Four complaint states: Pending, In Progress, Resolved, Rejected.
-- Server-side validation, CSRF tokens, session checks, ownership checks, escaped JSP output and private image access.
+<!--
+## Application screenshots
 
-## Stack
+### Citizen dashboard
 
-JDK 17 or 21 (Java 17 target), Spring Boot 3.5.16, Maven 3.9.x recommended, JSP/JSTL, embedded Tomcat 10.1, Spring MVC, JPA/Hibernate, MySQL 8.x. Executable WAR (not executable JAR); no external Tomcat needed. Spring Boot 3.5.16 is a published release, but the 3.5 OSS line has reached end of support; retained deliberately for baseline compatibility and local interview practice. Upgrade and reassess security before deployment.
+Citizens can review their own complaints and see the latest status.
 
-## Project structure
+![Citizen dashboard with a summary of submitted complaints](docs/screenshots/citizen-dashboard.png)
 
+### Report a water issue
+
+The form collects the issue details, location, and optional photo evidence.
+
+![Water issue report form with location and photo fields](docs/screenshots/report-issue.png)
+
+### Administrator complaint management
+
+Administrators can review complaints and update their status and remarks.
+
+![Administrator complaint management page](docs/screenshots/admin-complaints.png)
+-->
+
+## What the application does
+
+| Role | Workflow |
+| --- | --- |
+| **Citizen** | Register, sign in, submit a water complaint, attach an optional JPEG or PNG, and track submitted complaints. |
+| **Administrator** | Review dashboard counts, inspect complaints, update status and remarks, and view the citizen directory. |
+
+A complaint starts as **Pending**. An administrator can mark it **In Progress**, **Resolved**, or **Rejected**. Citizens can view updates for their own complaints.
+
+## How I built it
+
+I used my earlier JDBC and Servlet implementation as the starting point for this Spring Boot version. The application separates HTTP handling, business logic, and database access across controller, service, and repository layers.
+
+**Complaint submission flow**
+
+```text
+JSP form → Spring MVC controller → Service → Spring Data JPA repository → MySQL
 ```
-src/main/java/com/wqms/
-  config/       Session/CSRF and legacy URL handling
-  controller/   MVC endpoints and custom error page
-  service/      Business operations and image storage
-  repository/   Spring Data JPA interfaces
-  model/        JPA entities and status enum
-  exception/    Selected MVC error handling
-  util/         Java password hashing
-src/main/resources/        Application properties and CSS
-src/main/webapp/WEB-INF/jsp/ JSP views and fragments
-src/test/java/             JUnit and MockMvc tests
- database/                 Schema, optional sample and reset SQL
- tools/                    Static checks and local smoke test
- config/                   PowerShell environment example
+
+- **Spring MVC and JSP/JSTL** handle browser requests, form submissions, and views.
+- **Spring Data JPA and Hibernate** persist users, administrators, and complaints in MySQL.
+- **Session checks, CSRF tokens, and ownership checks** protect user actions and complaint access. Passwords are stored as salted PBKDF2 hashes.
+- **Image storage** keeps uploaded complaint photos outside the public static folder. Image requests go through the application's access checks.
+
+See the [architecture guide](PROJECT_ARCHITECTURE.md) for package responsibilities and request flow.
+
+## Tech stack
+
+| Area | Technologies |
+| --- | --- |
+| Language and framework | Java 17 target, Spring Boot 3.5.16, Spring MVC |
+| Persistence | Spring Data JPA, Hibernate, MySQL 8 |
+| Views | JSP, JSTL, HTML, CSS |
+| Build and runtime | Maven, executable WAR, embedded Tomcat |
+| Tests | JUnit, MockMvc, Python smoke checks |
+
+## Run locally
+
+**Prerequisites** · JDK 17 or 21, Maven, and MySQL 8. Spring Tool Suite is optional.
+
+1. Clone the repository and enter the project folder.
+
+   ```powershell
+   git clone https://github.com/RohitGawande/Water-Quality-Monitoring-System-SpringBoot.git
+   cd Water-Quality-Monitoring-System-SpringBoot
+   ```
+
+2. In MySQL Workbench, execute all of [`database/schema.sql`](database/schema.sql). It creates the `wqms_v4_demo` schema and seeds two fictional accounts. Run [`database/sample-data.sql`](database/sample-data.sql) if you want an example complaint.
+3. Set your MySQL credentials and start the application in PowerShell.
+
+   ```powershell
+   $env:DB_USERNAME = 'root'
+   $env:DB_PASSWORD = Read-Host 'Enter your local MySQL password'
+   mvn spring-boot:run
+   ```
+
+   Replace `root` if you use a different local MySQL account. If you use STS, import the folder containing `pom.xml` as an **Existing Maven Project** and follow the [STS setup guide](SETUP_GUIDE.md).
+4. Open [http://127.0.0.1:8080/](http://127.0.0.1:8080/) and use the accounts in the [local demo login guide](CREDENTIALS.md).
+
+## Build and test
+
+```powershell
+mvn clean verify
 ```
 
-Browser -> DispatcherServlet -> PortalController -> PortalService -> Repository -> Hibernate/JDBC -> MySQL. MVC returns logical view names and models to JSP. See PROJECT_ARCHITECTURE.md and INTERVIEW_OVERVIEW.md.
+After a successful build, you can run the packaged application with:
 
-## Build and run from a terminal
+```powershell
+java -jar target/water-quality-monitoring-system-v4.war
+```
 
-Set DB_USERNAME and DB_PASSWORD in the current shell, then execute `mvn clean verify`, followed by `java -jar target/water-quality-monitoring-system-v4.war`. Or run `mvn spring-boot:run` from the project root. No Maven wrapper is included. Use `python tools/smoke_test.py` against the running server for read-only HTTP checks.
+With the application running, `python tools/smoke_test.py` checks the homepage, login flows, and dashboard access. See the [verification report](TEST_REPORT.md) for the checks recorded for this version and the checks that still need a full local runtime.
 
-## Documentation
+## Project scope
 
-SETUP_GUIDE.md, CREDENTIALS.md, PROJECT_AUDIT.md, CHANGELOG.md, PROJECT_ARCHITECTURE.md, INTERVIEW_OVERVIEW.md, TEST_REPORT.md.
+Version 4.0 is a local demonstration with fictional data and a loopback-only server binding. It uses Spring Boot 3.5.16 for baseline compatibility. The [Spring Boot 3.5 release line has ended open-source support](https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/), so upgrade and reassess the application before any public deployment.
 
-## Limitations
-
-Local fictional data only, loopback binding, publicly documented demo accounts. No production-grade rate limiting, HTTPS or external identity service. Version 3 data/uploads are deliberately not migrated automatically and remain untouched. No sensor integration, official municipality integration, complaint deletion or account administration beyond the existing read-only citizen directory. No screenshots or successful full build are claimed. Future work may include pagination, a supported Boot release, deployment hardening and a tested migration.
+[Setup guide](SETUP_GUIDE.md) · [Architecture](PROJECT_ARCHITECTURE.md) · [Interview walkthrough](INTERVIEW_OVERVIEW.md) · [Changelog](CHANGELOG.md)
