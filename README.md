@@ -114,3 +114,11 @@ With the application running, `python tools/smoke_test.py` checks the homepage, 
 Version 4.0 is a local demonstration with fictional data and a loopback-only server binding. It uses Spring Boot 3.5.16 for baseline compatibility. The [Spring Boot 3.5 release line has ended open-source support](https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/), so upgrade and reassess the application before any public deployment.
 
 [Setup guide](SETUP_GUIDE.md) · [Architecture](PROJECT_ARCHITECTURE.md) · [Interview walkthrough](INTERVIEW_OVERVIEW.md) · [Changelog](CHANGELOG.md)
+
+
+## Try the complaint workflow
+
+1. Sign in as a citizen and submit a fictional water supply complaint.
+2. Sign out, then sign in as an administrator and open **Manage Complaints**.
+3. Change the complaint status to **In Progress** and add a short remark.
+4. Sign back in as the citizen and confirm the updated status and remark appear in the complaint details.
